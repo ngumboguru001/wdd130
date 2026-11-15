@@ -22,11 +22,6 @@
     box-sizing: border-box;
 }
 
-.hero article {
-    background-color: var(--secondary-color);
-    color: var(--accent1-color);
-}
-
 /* =========================================
    3. BODY
 ========================================= */
@@ -186,7 +181,7 @@ article {
 }
 
 /* =========================================
-   13. HISTORY SECTION
+   13. HISTORY SECTION (3-COLUMN GRID)
 ========================================= */
 
 .history {
@@ -194,27 +189,67 @@ article {
     padding: 20px;
     background-color: #f2f6f8;
     border: 1px solid #d0dce2;
+    border-radius: 5px;
 }
 
-.history p {
+.history-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.history-content p {
     line-height: 1.8;
-    text-align: justify;
+    margin: 0;
+    padding: 0;
+}
+
+.history-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    border: 1px solid #ccc;
 }
 
 /* =========================================
-   14. ADVENTURE SECTION
+   14. ADVENTURES SECTION (FLEXBOX GRID)
 ========================================= */
 
 .adventures {
-    min-height: 130px;
     margin: 20px 16px;
     padding: 20px;
     background-color: #f2f6f8;
     border: 1px solid #d0dce2;
+    border-radius: 5px;
 }
 
 .adventures h2 {
-    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.adventures-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.adventures-grid figure {
+    flex: 1;
+    text-align: center;
+}
+
+.adventures-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.adventures-grid figcaption {
+    margin-top: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
 }
 
 /* =========================================
@@ -293,10 +328,17 @@ footer p {
         width: 100px;
     }
 
+    .history-content {
+        grid-template-columns: 1fr;
+    }
+
+    .adventures-grid {
+        flex-direction: column;
+    }
+
     footer {
         flex-direction: column;
         text-align: center;
         gap: 10px;
     }
-
 }
