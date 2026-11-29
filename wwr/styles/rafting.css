@@ -381,10 +381,6 @@ article {
     font-size: 0.9rem;
 }
 
-/* =========================================
-12. FOOTER & SOCIAL MEDIA
-========================================= */
-
 footer {
     display: flex;
     justify-content: space-between;
