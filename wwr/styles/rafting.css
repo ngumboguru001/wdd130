@@ -1,5 +1,5 @@
 /* =========================================
-   1. CSS VARIABLES
+1. CSS VARIABLES
 ========================================= */
 
 :root {
@@ -7,13 +7,15 @@
     --secondary-color: #f4a261;
     --accent1-color: #073b4c;
     --accent2-color: #e9c46a;
+    --surface-color: #f2f6f8;
+    --border-color: #d0dce2;
 
     --heading-font: Georgia, "Times New Roman", serif;
     --body-font: Arial, Helvetica, sans-serif;
 }
 
 /* =========================================
-   2. UNIVERSAL SELECTOR
+2. UNIVERSAL SELECTOR
 ========================================= */
 
 * {
@@ -23,7 +25,7 @@
 }
 
 /* =========================================
-   3. BODY
+3. BODY
 ========================================= */
 
 body {
@@ -33,7 +35,7 @@ body {
 }
 
 /* =========================================
-   4. HEADER, MAIN AND FOOTER WIDTH
+4. HEADER, MAIN AND FOOTER WIDTH
 ========================================= */
 
 header,
@@ -45,7 +47,7 @@ footer {
 }
 
 /* =========================================
-   5. HEADER
+5. HEADER
 ========================================= */
 
 header {
@@ -63,7 +65,7 @@ header > img {
 }
 
 /* =========================================
-   6. NAVIGATION
+6. NAVIGATION
 ========================================= */
 
 nav {
@@ -86,7 +88,7 @@ nav a:hover {
 }
 
 /* =========================================
-   7. HEADINGS
+7. HEADINGS & SHARED SECTION CONTAINERS
 ========================================= */
 
 h1,
@@ -100,10 +102,6 @@ h2 {
     margin-bottom: 16px;
 }
 
-/* =========================================
-   8. GENERAL ELEMENT SPACING
-========================================= */
-
 nav,
 p,
 section,
@@ -112,8 +110,16 @@ article {
     padding: 8px;
 }
 
+.page-section {
+    margin: 20px 16px;
+    padding: 20px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
 /* =========================================
-   9. HERO SECTION
+8. HERO SECTION (ABOUT PAGE)
 ========================================= */
 
 .hero {
@@ -127,10 +133,6 @@ article {
     height: auto;
 }
 
-/* =========================================
-   10. HERO HEADING OVERLAY
-========================================= */
-
 .hero h1 {
     position: absolute;
     top: 20px;
@@ -143,10 +145,6 @@ article {
     color: #ffffff;
     font-size: 2rem;
 }
-
-/* =========================================
-   11. HERO ARTICLE OVERLAY
-========================================= */
 
 .hero article {
     position: absolute;
@@ -167,10 +165,6 @@ article {
     line-height: 1.6;
 }
 
-/* =========================================
-   12. HERO ARTICLE IMAGE
-========================================= */
-
 .hero article img {
     float: right;
     width: 125px;
@@ -181,16 +175,8 @@ article {
 }
 
 /* =========================================
-   13. HISTORY SECTION (3-COLUMN GRID)
+9. HISTORY SECTION (3-COLUMN GRID)
 ========================================= */
-
-.history {
-    margin: 20px 16px;
-    padding: 20px;
-    background-color: #f2f6f8;
-    border: 1px solid #d0dce2;
-    border-radius: 5px;
-}
 
 .history-content {
     display: grid;
@@ -213,16 +199,8 @@ article {
 }
 
 /* =========================================
-   14. ADVENTURES SECTION (FLEXBOX GRID)
+10. ADVENTURES SECTION (FLEXBOX ROW)
 ========================================= */
-
-.adventures {
-    margin: 20px 16px;
-    padding: 20px;
-    background-color: #f2f6f8;
-    border: 1px solid #d0dce2;
-    border-radius: 5px;
-}
 
 .adventures h2 {
     margin-bottom: 20px;
@@ -253,7 +231,158 @@ article {
 }
 
 /* =========================================
-   15. FOOTER
+11. CONTACT PAGE STYLES
+========================================= */
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.contact-header h1 {
+    margin-bottom: 8px;
+    font-size: 2rem;
+}
+
+.contact-header address {
+    font-style: normal;
+    line-height: 1.7;
+}
+
+.contact-header a {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.map-container iframe {
+    width: 100%;
+    min-height: 320px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-form label,
+.contact-form legend {
+    font-weight: bold;
+    color: var(--accent1-color);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    color: var(--accent1-color);
+    background-color: #ffffff;
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+}
+
+.radio-group {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    align-items: start;
+}
+
+.radio-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.choice-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.choice-item label {
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.contact-form input[type="radio"],
+.contact-form input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.submit-btn {
+    padding: 12px 18px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: var(--accent1-color);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.team-grid figure {
+    text-align: center;
+}
+
+.team-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.team-grid figcaption {
+    margin-top: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+12. FOOTER & SOCIAL MEDIA
 ========================================= */
 
 footer {
@@ -269,10 +398,6 @@ footer p {
     margin: 0;
     padding: 8px;
 }
-
-/* =========================================
-   16. SOCIAL MEDIA
-========================================= */
 
 .socialmedia {
     display: flex;
@@ -293,7 +418,7 @@ footer p {
 }
 
 /* =========================================
-   17. RESPONSIVE DESIGN
+13. RESPONSIVE DESIGN
 ========================================= */
 
 @media screen and (max-width: 600px) {
@@ -328,8 +453,16 @@ footer p {
         width: 100px;
     }
 
-    .history-content {
+    .history-content,
+    .contact-layout,
+    .team-grid {
         grid-template-columns: 1fr;
+    }
+
+    .form-row,
+    .radio-group {
+        grid-template-columns: 1fr;
+        gap: 6px;
     }
 
     .adventures-grid {
